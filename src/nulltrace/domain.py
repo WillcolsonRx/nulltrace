@@ -1,4 +1,4 @@
-﻿"""Partial-knowledge constraint domains for absent values."""
+"""Partial-knowledge constraint domains for absent values."""
 
 from __future__ import annotations
 

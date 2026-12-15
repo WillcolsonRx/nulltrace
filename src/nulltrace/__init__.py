@@ -1,4 +1,4 @@
-﻿"""NullTrace: Negative Information Engineering."""
+"""NullTrace: Negative Information Engineering."""
 
 from .aggregate import AggregateReport, n_all, n_any, n_count, n_count_true, n_max, n_mean, n_min, n_sum
 from .codec import (

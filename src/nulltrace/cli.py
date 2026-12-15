@@ -1,4 +1,4 @@
-﻿"""Lightweight CLI for Negative Information analysis over JSON/JSONL streams."""
+"""Lightweight CLI for Negative Information analysis over JSON/JSONL streams."""
 
 from __future__ import annotations
 

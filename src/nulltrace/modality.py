@@ -1,4 +1,4 @@
-﻿"""Epistemic modalities for Negative Information Engineering."""
+"""Epistemic modalities for Negative Information Engineering."""
 
 from __future__ import annotations
 

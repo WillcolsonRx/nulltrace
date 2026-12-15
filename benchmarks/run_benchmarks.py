@@ -1,4 +1,4 @@
-﻿"""Reproducible benchmark suite for NullTrace."""
+"""Reproducible benchmark suite for NullTrace."""
 
 from __future__ import annotations
 

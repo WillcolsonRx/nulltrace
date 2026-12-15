@@ -1,4 +1,4 @@
-﻿"""Structural, temporal, and causal absence materialization.
+"""Structural, temporal, and causal absence materialization.
 
 Turns silent omissions (omitted record fields, sequence gaps, missed
 heartbeats, dropped causal follow-ups) into first-class typed `Neg` traces

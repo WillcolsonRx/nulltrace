@@ -1,4 +1,4 @@
-﻿# NullTrace Benchmarks
+# NullTrace Benchmarks
 
 Reproduce on any Python >= 3.11 environment:
 

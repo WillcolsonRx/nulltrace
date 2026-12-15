@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 
 from nulltrace import Modality, Origin, TraceNode, TraceSummary, lost, withheld
 

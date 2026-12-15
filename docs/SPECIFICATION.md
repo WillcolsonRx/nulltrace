@@ -1,4 +1,4 @@
-﻿# NullTrace Formal Specification (v0.1)
+# NullTrace Formal Specification (v0.1)
 
 ## 1. Epistemic Value Space
 

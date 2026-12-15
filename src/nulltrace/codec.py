@@ -1,4 +1,4 @@
-﻿"""Serialization codecs, HL7 FHIR adapter, and IEEE-754 quiet NaN payload codec."""
+"""Serialization codecs, HL7 FHIR adapter, and IEEE-754 quiet NaN payload codec."""
 
 from __future__ import annotations
 

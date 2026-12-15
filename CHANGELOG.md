@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to NullTrace are documented in this file.
 

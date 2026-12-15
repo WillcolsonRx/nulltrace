@@ -1,4 +1,4 @@
-﻿"""Negative-aware streaming aggregations with exact epistemic bounds & bias detection."""
+"""Negative-aware streaming aggregations with exact epistemic bounds & bias detection."""
 
 from __future__ import annotations
 

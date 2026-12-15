@@ -1,4 +1,4 @@
-﻿"""EpistemicRecord: schema-aware record wrapper with negative-space lifting."""
+"""EpistemicRecord: schema-aware record wrapper with negative-space lifting."""
 
 from __future__ import annotations
 

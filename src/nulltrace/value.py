@@ -1,4 +1,4 @@
-﻿"""Core EpistemicValue algebra: Known, Neg, supervaluation, and reconciliation."""
+"""Core EpistemicValue algebra: Known, Neg, supervaluation, and reconciliation."""
 
 from __future__ import annotations
 

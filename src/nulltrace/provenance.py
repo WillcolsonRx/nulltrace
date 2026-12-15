@@ -1,4 +1,4 @@
-﻿"""Persistent, O(1)-construction causal provenance DAG and streaming summaries."""
+"""Persistent, O(1)-construction causal provenance DAG and streaming summaries."""
 
 from __future__ import annotations
 
