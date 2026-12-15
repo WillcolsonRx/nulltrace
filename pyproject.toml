@@ -1,0 +1,22 @@
+﻿[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nulltrace"
+version = "0.1.0"
+description = "Negative Information Engineering: typed absence, causal missingness provenance, constraint-aware partial evaluation, and structural absence materialization."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "NullTrace Contributors" }
+]
+keywords = ["negative-information", "missing-data", "provenance", "typed-null", "interval-arithmetic", "observability", "epistemic-logic"]
+dependencies = []
+
+[project.scripts]
+nulltrace = "nulltrace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
