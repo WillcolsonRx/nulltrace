@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230" role="img" aria-label="NullTrace epistemic modality, possible-worlds supervaluation, and provenance pipeline">
+  <defs>
+    <style>
+      .line-flow { stroke-dasharray: 7 6; animation: move 1.2s linear infinite; }
+      .line-alt  { stroke-dasharray: 6 6; animation: move 1.8s linear infinite; }
+      @keyframes move { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+  <rect width="900" height="230" rx="12" fill="#0b0f19" stroke="#1e293b" stroke-width="1.5"/>
+
+  <line x1="158" y1="115" x2="205" y2="115" stroke="#38bdf8" stroke-width="2" class="line-flow"/>
+  <line x1="345" y1="115" x2="395" y2="115" stroke="#38bdf8" stroke-width="2" class="line-flow"/>
+  <path d="M 555 100 C 585 100, 585 56, 615 56" fill="none" stroke="#34d399" stroke-width="2" class="line-flow"/>
+  <path d="M 555 130 C 585 130, 585 174, 615 174" fill="none" stroke="#f59e0b" stroke-width="2" class="line-alt"/>
+  <line x1="745" y1="56" x2="778" y2="56" stroke="#34d399" stroke-width="2" class="line-flow"/>
+
+  <rect x="24" y="82" width="134" height="66" rx="10" fill="#162032" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="91" y="109" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1. Materialize</text>
+  <text x="91" y="129" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">Field/Seq/Heart</text>
+
+  <rect x="205" y="82" width="140" height="66" rx="10" fill="#162032" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="275" y="109" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2. Tag Neg</text>
+  <text x="275" y="129" fill="#94a3b8" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">Modality + Domain</text>
+
+  <rect x="395" y="76" width="160" height="78" rx="10" fill="#13263e" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="475" y="104" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">3. Supervaluation</text>
+  <text x="475" y="124" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">Possible Worlds</text>
+  <text x="475" y="140" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">+ O(1) DAG Trace</text>
+
+  <rect x="615" y="26" width="130" height="60" rx="9" fill="#0f2922" stroke="#34d399" stroke-width="1.5"/>
+  <text x="680" y="51" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Existent-Opaque</text>
+  <text x="680" y="69" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">Known / [lo, hi]</text>
+
+  <rect x="778" y="26" width="102" height="60" rx="9" fill="#0f2922" stroke="#34d399" stroke-width="1.5"/>
+  <text x="829" y="51" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Bias + Codec</text>
+  <text x="829" y="69" fill="#34d399" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">JSON/FHIR/NaN</text>
+
+  <rect x="615" y="144" width="265" height="60" rx="9" fill="#271d0f" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="747" y="169" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Non-Existent (INAPPLICABLE / ABSENT)</text>
+  <text x="747" y="187" fill="#cbd5e1" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle">Preserved cleanly — never coerced to 0</text>
+</svg>

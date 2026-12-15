@@ -1,53 +1,97 @@
-﻿# NullTrace
+<div align="center">
 
-**Negative Information Engineering for Python.**  
-Ultra-lightweight, zero-dependency algebraic & provenance engine for information that is **absent, unknown, unobserved, withheld, lost, inapplicable, or conflicting**.
+<img src="assets/hero.svg" alt="NullTrace - Negative Information Engineering for Python" width="920"/>
 
----
+<br/><br/>
 
-## Why NullTrace Exists (First Principles)
+[![Python](https://img.shields.io/badge/Python-%3E%3D%203.11-38bdf8?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![Version](https://img.shields.io/badge/Version-0.1.0-f59e0b?style=for-the-badge)](pyproject.toml)
+[![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Stdlib%20Only-34d399?style=for-the-badge)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-Conventional software systems assume **presence is structured and absence is flat**:
+<h3>Stop collapsing absent, withheld, lost, and inapplicable data into a flat <code>None</code> or <code>NaN</code>.<br/>NullTrace turns every missing value into a typed, provenance-tracked epistemic object.</h3>
 
-- SQL `NULL`, Python `None`, JSON `null`, Apache Arrow's 1-bit validity bitmap, and IEEE-754 `NaN` collapse *every* cause of non-presence into a single amnesic scalar.
-- Aggregations either **silently drop** missing values (`SUM`, `AVG` — fabricating unbiased-looking estimates under MNAR/censoring/redaction) or **uniformly poison** results (`NaN` — erasing partial bounds and causal origin).
-- Observability and event pipelines conflate **confirmed absence** (measured and verified absent), **collector blind spots** (unobserved), **inapplicability** (structurally undefined), and **pipeline loss** (dropped in transit).
+<p>
+  <a href="#30-second-demo">Live Demo</a> &bull;
+  <a href="#why-nulltrace">Architecture</a> &bull;
+  <a href="#quick-start">Quick Start</a> &bull;
+  <a href="#cli-reference">CLI Reference</a> &bull;
+  <a href="#verified-benchmarks">Benchmarks</a> &bull;
+  <a href="#honest-assessment--limitations">Limitations</a>
+</p>
 
-**NullTrace reverses these assumptions.** Every absent or omitted element becomes a first-class **`Neg`** carrying three orthogonal components:
-
-1. **Epistemic Modality (`Modality`, 6-bit join-semilattice):**
-   - *Existent-opaque*: `UNOBSERVED`, `WITHHELD`, `LOST`, `CONFLICTED` (a domain value exists; possible-worlds supervaluation applies).
-   - *Non-existent*: `INAPPLICABLE`, `CONFIRMED_ABSENT` (no domain realization exists; excluded from naive coercions unless explicitly mapped).
-2. **Partial Constraint Domain (`Domain`):**
-   - `Interval[lo, hi]` (closed real/integer intervals, including one-sided bounds like `[65, +inf)`), `BoolDomain`, `ChoiceSet`, or `Unconstrained`.
-3. **Causal Provenance (`TraceNode` & `TraceSummary`):**
-   - Persistent, immutable $O(1)$-construction DAG nodes with cycle/diamond-safe `roots()` and `O(unique causes)` streaming attribution for aggregations.
-
----
-
-## Key Capabilities
-
-- **Sound Possible-Worlds Supervaluation & Interval Collapse:**
-  - `0 * withheld(domain=Interval(10, 50))` -> `Known(0)`
-  - `0 * inapplicable()` -> stays `Neg(INAPPLICABLE)` (never fabricates zero!)
-  - `ep_min(5, withheld(domain=Interval(10, 50)))` -> `Known(5)`
-  - `withheld(domain=Interval(65, 90)) >= 18` -> `Known(True)`
-  - `Known(True) | unobserved()` -> `Known(True)` (Kleene short-circuiting)
-  - `Known(0) / withheld(domain=Interval(0, 10))` -> stays `Neg` flagged `possible_zero_division`
-- **MNAR Bias Detection & Bounded Aggregations (`n_sum`, `n_mean`, `n_min`, `n_max`, `n_count`, `n_count_true`, `n_any`, `n_all`):**
-  - Computes exact feasible intervals across all possible worlds alongside the naive observed-only baseline and flags `bias_detected=True` whenever the naive average falls outside `[lo, hi]`.
-- **Structural, Temporal & Causal Absence Materialization:**
-  - `FieldExpectation`, `SequenceExpectation`, `HeartbeatExpectation`, and `CausalPairExpectation` turn omitted fields, sequence gaps, missed heartbeats, and timed-out request-reply pairs into typed `Neg` traces.
-- **Reconciliation (`reconcile`):**
-  - Generalizes Belnap 4-valued logic with interval/choice-set intersection: agreeing observations resolve ignorance, while contradicting values or disjoint bounds automatically upgrade to `Modality.CONFLICTED`.
-- **Interoperability Codecs (`codec.py`) & CLI (`nulltrace`):**
-  - Lossless canonical JSON (`{"$neg": ...}`), bidirectional HL7 FHIR `data-absent-reason` mapping, and an 8-byte IEEE-754 quiet NaN 51-bit payload codec (`pack_nan` / `unpack_nan`) for dense `array('d')` buffers.
+</div>
 
 ---
 
-## Quickstart
+NullTrace is a zero-dependency Python (`>= 3.11`) algebraic and provenance engine for **Negative Information Engineering**. Every omitted, redacted, unobserved, lost, inapplicable, or conflicting element becomes a first-class `Neg(Modality, Domain, TraceNode)` &mdash; enabling sound possible-worlds evaluation, MNAR bias detection, and telemetry forensics without fabricating zeros or erasing causal origin.
+
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" valign="top">
+        <h4>&#129518; 6-Bit Modality Join-Semilattice</h4>
+        Distinguishes <strong>Existent-Opaque</strong> states (<code>UNOBSERVED</code>, <code>WITHHELD</code>, <code>LOST</code>, <code>CONFLICTED</code>) from <strong>Non-Existent</strong> states (<code>INAPPLICABLE</code>, <code>CONFIRMED_ABSENT</code>) so <code>0 * inapplicable()</code> never fabricates <code>0</code>.
+      </td>
+      <td width="50%" valign="top">
+        <h4>&#9889; Sound Possible-Worlds Collapse</h4>
+        Propagates <code>Interval[lo, hi]</code>, <code>BoolDomain</code>, and <code>ChoiceSet</code> constraints: resolves <code>age[65,90] &gt;= 18</code> to <code>Known(True)</code>, <code>0 * withheld([10,50])</code> to <code>Known(0)</code>, and guards potential zero division.
+      </td>
+    </tr>
+    <tr>
+      <td width="50%" valign="top">
+        <h4>&#128269; MNAR Bias Guard &amp; O(1) DAG Trace</h4>
+        Streaming aggregators (<code>n_mean</code>, <code>n_sum</code>, <code>n_min</code>, <code>n_max</code>) compute exact feasible bounds alongside naive observed-only estimates and flag <code>bias_detected=True</code> under censoring.
+      </td>
+      <td width="50%" valign="top">
+        <h4>&#128230; Expectations, FHIR &amp; 8-Byte NaN Codec</h4>
+        Materializes omitted fields, sequence gaps, missed heartbeats, and request-reply timeouts into typed <code>Neg</code> traces; exports canonical JSON, HL7 FHIR absent reasons, and 51-bit tagged NaNs.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+## 30-Second Demo
+
+Watch NullTrace resolve constrained arithmetic, refuse to fabricate zero on `INAPPLICABLE`, narrow ignorance via `reconcile()`, flag MNAR bias, and eliminate false telemetry alerts:
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated NullTrace supervaluation, MNAR bias detection, and telemetry watchdog demo" width="880"/>
+</p>
+
+---
+
+## Why NullTrace?
+
+Conventional systems assume **presence is structured and absence is flat**. SQL `NULL`, Python `None`, JSON `null`, Apache Arrow's 1-bit validity bitmap, and IEEE-754 `NaN` erase *why* something is missing &mdash; causing `AVG` to silently bias under MNAR/HIPAA redaction and `NaN` to discard valid bounds:
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="Animated NullTrace expectation materialization, 6-bit modality, supervaluation, and codec pipeline" width="900"/>
+</p>
+
+### How It Compares
+
+| Capability | **NullTrace** | SQL `NULL` / `None` | IEEE-754 `NaN` | Pandas `NA` / Arrow Bitmap |
+| --- | :---: | :---: | :---: | :---: |
+| **Distinguishes cause of absence** | **6-bit Modality** | No (1 bit) | No (opaque) | No (1 bit) |
+| **Preserves partial bounds (`Interval`, `ChoiceSet`)** | **Yes** | No | No | No |
+| **Sound collapse (`0 * [10,50]` &rarr; `0`, `0 * N/A` &rarr; `N/A`)** | **Yes** | Silent drop / `NULL` | Always `NaN` | Always `NA` |
+| **Automatic MNAR bias detection (`n_mean`, `n_sum`)** | **Yes** | No | No | No |
+| **Causal DAG provenance (`TraceNode`)** | **Yes ($O(1)$ build)** | No | No | No |
+
+---
+
+## Quick Start
 
 Zero external dependencies (`Python >= 3.11`).
+
+```bash
+git clone https://github.com/WillcolsonRx/nulltrace.git
+cd nulltrace
+pip install -e .
+```
 
 ```python
 from nulltrace import (
@@ -55,69 +99,86 @@ from nulltrace import (
     n_mean, ep_min, reconcile,
 )
 
-# 1. Exact resolution despite redacted data
+# 1. Exact resolution despite HIPAA-redacted age
 age = withheld(source="ehr", field="age", reason_code="hipaa_safe_harbor", domain=Interval(65, 90))
 assert (age >= 18) == known(True)
 assert (0 * age) == known(0)
 assert ep_min(50, age) == known(50)
 
-# 2. MNAR Bias Detection on HIPAA-redacted cohorts
+# 0 * INAPPLICABLE stays Neg(INAPPLICABLE) — never fabricates zero
+assert (0 * inapplicable(source="ehr", field="age")).is_absent
+
+# 2. MNAR Bias Detection on redacted cohorts
 cohort = [known(41.2)] * 80 + [age] * 15 + [inapplicable(source="ehr", field="age")] * 5
 report = n_mean(cohort)
 print(report.format_summary())
 # naive_observed_only = 41.2 (outside bounds [44.958, 48.905]!) -> bias_detected = True
 
-# 3. Multi-source reconciliation with constraint narrowing
-r = reconcile([
+# 3. Multi-source reconciliation via interval intersection
+assert reconcile([
     withheld(source="replica_a", domain=Interval(10, 25)),
     withheld(source="replica_b", domain=Interval(25, 40)),
-])
-assert r == known(25.0)
+]) == known(25.0)
 ```
 
-### CLI
+---
 
-```bash
-python -m nulltrace.cli summarize data.jsonl --field age --op mean
-python -m nulltrace.cli diff-seq events.jsonl --start 1 --end 100 --horizon 95 --field seq_id
-python -m nulltrace.cli reconcile observations.json
-```
+## CLI Reference
+
+Available via `nulltrace` (when installed) or `python -m nulltrace.cli`:
+
+| Command | Purpose | Example |
+| --- | --- | --- |
+| `summarize` | Aggregate a JSONL field (`mean`, `sum`, `min`, `max`, `count`) with bounds &amp; bias guard | `python -m nulltrace.cli summarize data.jsonl --field age --op mean` |
+| `diff-seq` | Materialize integer sequence gaps up to `--horizon` into typed `Neg` traces | `python -m nulltrace.cli diff-seq events.jsonl --start 1 --end 100 --horizon 95 --field seq_id` |
+| `reconcile` | Reconcile a JSON array of `EpistemicValue` observations (supports `--json`) | `python -m nulltrace.cli reconcile observations.json --json` |
+
+<details>
+<summary><b>6-bit Modality Semilattice, Expectations &amp; Interop Codecs</b></summary>
+
+- **Modalities (`src/nulltrace/modality.py`):** Non-existent (`INAPPLICABLE = 0x01`, `CONFIRMED_ABSENT = 0x02`) and Existent-opaque (`UNOBSERVED = 0x04`, `WITHHELD = 0x08`, `LOST = 0x10`, `CONFLICTED = 0x20`), combined by bitwise OR.
+- **Expectation Materializers (`src/nulltrace/expect.py`):** `FieldExpectation`, `SequenceExpectation`, `HeartbeatExpectation`, and `CausalPairExpectation` convert omitted schema fields, sequence gaps, telemetry blind spots, and timed-out RPC pairs into typed `Neg` traces.
+- **Codecs (`src/nulltrace/codec.py`):** Lossless canonical JSON (`{"$neg": ...}`), bidirectional HL7 FHIR `data-absent-reason` mapping, and 64-bit IEEE-754 quiet NaN payload tagging (`pack_nan` / `unpack_nan`) for dense `array('d')` buffers.
+
+See [docs/SPECIFICATION.md](docs/SPECIFICATION.md) for the complete formal specification.
+
+</details>
 
 ---
 
 ## Verified Benchmarks
 
-Measured on Windows x64, Python 3.14.0 (`python benchmarks/run_benchmarks.py`):
+Measured on Windows `x86_64`, Python `3.14.0` (`python benchmarks/run_benchmarks.py` &mdash; stdlib only):
 
 | Benchmark | Baseline | NullTrace |
-| :--- | :--- | :--- |
-| **Right-Censored MNAR Mean** (100 trials, $N=500$) | Naive `AVG` MAE = `12.51`; IEEE-754 = `0%` informative | `100%` true-mean containment; `100%` bias detection |
-| **Mixed Inapplicable + MNAR** (100 trials, $N=500$) | Naive `AVG` MAE = `12.44`; drops `N/A` silently | `100%` containment; `100%` bias detection |
-| **Heartbeat Classification** (200 ticks w/ blind spots) | Naive watchdog precision = `32.1%` (`53` false alerts) | `100%` precision, `100%` recall (`0` false alerts) |
-| **Throughput** | — | `53.8k` binary arith ops/s; `158.8k` `n_mean` items/s; `617.1k` seq-diff items/s |
-| **Storage Footprint** | `192.5 B` per `Neg` object w/ `Interval` | `8.08 B` per element in `array('d')` via `pack_nan` (**23.8× smaller**) |
+| --- | :--- | --- |
+| **Right-Censored MNAR Mean** (100 trials, `N=500`) | Naive `AVG` MAE = `12.51`; IEEE-754 = `0%` informative | **`100%`** true-mean containment; **`100%`** bias detection |
+| **Mixed Inapplicable + MNAR** (100 trials, `N=500`) | Naive `AVG` MAE = `12.44`; drops `N/A` silently | **`100%`** containment; **`100%`** bias detection |
+| **Heartbeat Classification** (`200` ticks w/ blind spots) | Naive watchdog precision = `32.1%` (`53` false alerts) | **`100%`** precision, **`100%`** recall (`0` false alerts) |
+| **Pure-Python Throughput** | &mdash; | `100.4k` arith ops/s; `252.3k` `n_mean`/s; `1.19M` seq-diff/s |
+| **Compact Storage Footprint** | `192.51 B` per `Neg(Interval)` object | **`8.08 B`** per `array('d')` element via `pack_nan` (**23.8&times; smaller**) |
 
-See [docs/SPECIFICATION.md](docs/SPECIFICATION.md) and [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for full details.
+Run all `28` unit tests across `7` test modules:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+See [docs/BENCHMARKS.md](docs/BENCHMARKS.md) for full methodology.
 
 ---
 
-## Honest Assessment of Originality & Limitations
+## Honest Assessment &amp; Limitations
 
-**What is established prior art:**
-- Extended missing codes exist in Stata (`.a`–`.z`) and HL7 FHIR (`data-absent-reason`).
-- Multi-valued and incomplete-data logics go back to Kleene (3VL), Belnap (4VL), Imieliński–Lipski c-tables (1984), and Green–Karvounarakis–Tannen provenance semirings (2007).
-- IEEE-754 NaN payload tagging is used by R (`NA_real_`) and NaN-boxing VMs.
-- Interval arithmetic is standard in verified computing and query optimizers (e.g., DataFusion).
+- **What is prior art vs. NullTrace's contribution:** Extended missing codes (Stata, HL7 FHIR), multi-valued / incomplete-data logics (Kleene, Belnap, c-tables), provenance semirings, NaN-boxing, and interval arithmetic are established individually; NullTrace unifies them into a single zero-dependency runtime that partitions existent-opaque vs. non-existent modalities, couples $O(1)$ DAG provenance with streaming MNAR bias detection, and integrates expectation-diffing directly with the value algebra.
+- **Known limitations:**
+  - *Dependency over-approximation (interval wrapping):* Correlated expressions such as `x - x` on an opaque `Neg` `x` widen to `[-w, +w]` rather than collapsing to `Known(0)`.
+  - *Unbounded missingness:* `Neg` values with `UNCONSTRAINED` domains widen `n_sum`/`n_mean` bounds to `(-inf, +inf)`.
+  - *NaN payload fragility:* `pack_nan` / `unpack_nan` is strictly a compact `array('d')` storage codec; CPU floating-point arithmetic and JSON do not preserve NaN payloads.
+  - *Pure-Python scalar overhead:* Suited for analytics summaries, audit trails, and telemetry forensics rather than tight numeric loops over tens of millions of floats/sec.
 
-**What NullTrace contributes:**
-NullTrace synthesizes these usually siloed mechanisms into a **single zero-dependency, composable algebraic & expectation-diffing runtime**: (1) partitioning a 6-bit modality semilattice into *existent-opaque* vs *non-existent* classes so supervaluation never fabricates zeros for `INAPPLICABLE` or `CONFIRMED_ABSENT`; (2) coupling interval/set bounds, $O(1)$ DAG provenance, and $O(N)$ streaming bias-detecting aggregators; and (3) unifying structural/temporal absence materialization (`Field`, `Sequence`, `Heartbeat`, `CausalPair`) directly with the value algebra.
-
-**Known Limitations:**
-- **Dependency over-approximation (interval wrapping):** Like standard interval arithmetic without symbolic variable tracking, correlated expressions such as `x - x` for an opaque `Neg` `x` return `[-w, +w]` rather than `Known(0)`.
-- **Unbounded missingness:** When `Neg` values carry `UNCONSTRAINED` domains, `n_sum`/`n_mean` honestly widen to `(-inf, +inf)` and cannot narrow bounds without domain constraints.
-- **NaN payload fragility:** `pack_nan` / `unpack_nan` is strictly a compact storage/buffer codec (`array('d')`); CPU floating-point arithmetic and JSON serialization do not preserve NaN payloads.
-- **Python object speed:** Pure-Python scalar operations (~54k arith ops/s, ~159k `n_mean` items/s) suit analytics summaries, audit logs, and telemetry forensics, not inner-loop numeric kernels over tens of millions of floats per second.
+---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Licensed under the [MIT License](LICENSE).
