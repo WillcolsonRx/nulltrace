@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NullTrace — Negative Information Engineering</title>
+  <meta name="description" content="Ultra-lightweight algebraic &amp; provenance engine for absent, unknown, withheld, lost, inapplicable, and conflicting information." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">∅</span>
+        <span class="brand-name">NULLTRACE</span>
+        <span class="brand-ver">v0.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#workbench">Workbench</a>
+        <a href="#calculus">Calculus</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#quickstart">Quickstart</a>
+        <a class="nav-cta" href="https://github.com/WillcolsonRx/nulltrace" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-left">
+        <div class="eyebrow">NEGATIVE INFORMATION ENGINEERING · ZERO DEPENDENCIES · PYTHON ≥ 3.11</div>
+        <h1>Stop collapsing absence into an amnesic <code>null</code>.</h1>
+        <p class="lead">
+          SQL <code>NULL</code> silently drops censored data. IEEE-754 <code>NaN</code> erases bounds and cause.
+          <strong>NullTrace</strong> makes absence a first-class algebraic object <code>Neg(μ, σ, γ)</code>—carrying
+          a 6-bit epistemic modality lattice, surviving domain bounds, and an <em>O</em>(1) causal provenance DAG.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workbench">Launch Interactive Workbench</a>
+          <a class="btn btn-ghost" href="https://github.com/WillcolsonRx/nulltrace/blob/main/docs/SPECIFICATION.md" target="_blank" rel="noopener">Formal Specification</a>
+        </div>
+        <div class="install-bar">
+          <code id="install-cmd">pip install git+https://github.com/WillcolsonRx/nulltrace.git</code>
+          <button type="button" class="copy-btn" data-copy="pip install git+https://github.com/WillcolsonRx/nulltrace.git">Copy</button>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Epistemic Anatomy">
+        <div class="card-head">
+          <span class="mono-tag">E(D) = Known(D) ⊔ Neg(ℳ, Σ, Γ)</span>
+          <span class="pulse-dot" aria-hidden="true"></span>
+        </div>
+        <div class="anatomy-row">
+          <span class="anatomy-k">μ · Modality</span>
+          <span class="anatomy-v"><code>WITHHELD</code> <span class="muted">(existent-opaque, 0x08)</span></span>
+        </div>
+        <div class="anatomy-row">
+          <span class="anatomy-k">σ · Domain</span>
+          <span class="anatomy-v"><code>Interval([65, 90])</code> <span class="muted">HIPAA Safe Harbor</span></span>
+        </div>
+        <div class="anatomy-row">
+          <span class="anatomy-k">γ · Provenance</span>
+          <span class="anatomy-v"><code>ehr.age[hipaa_safe_harbor]</code></span>
+        </div>
+        <div class="anatomy-divider"></div>
+        <div class="anatomy-eval">
+          <div class="eval-line"><span><code>age &gt;= 18</code></span><span class="badge-ok">→ Known(True)</span></div>
+          <div class="eval-line"><span><code>0 * age</code></span><span class="badge-ok">→ Known(0)</span></div>
+          <div class="eval-line"><span><code>0 * inapplicable()</code></span><span class="badge-neg">→ Neg(INAPPLICABLE)</span></div>
+          <div class="eval-line"><span><code>n_mean(cohort)</code></span><span class="badge-warn">→ [44.96, 48.91] · BIAS!</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="workbench" class="wrap section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">INTERACTIVE NEGATIVE-SPACE LAB</div>
+          <h2>Test NullTrace semantics live in your browser</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Workbench modes">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="mnar">01 · MNAR Cohort Bias</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="algebra">02 · Supervaluation</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="heartbeat">03 · Heartbeat Blind Spots</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="nan64">04 · 64-Bit NaN Codec</button>
+        </div>
+      </div>
+
+      <div class="workbench-shell">
+        <div class="tab-panel active" id="panel-mnar" role="tabpanel">
+          <div class="wb-grid">
+            <div class="wb-controls">
+              <h3>HIPAA / Censored Cohort Parameters</h3>
+              <label class="slider-row">
+                <span>Observed records (mean 41.2): <strong id="lbl-obs">80</strong></span>
+                <input type="range" id="sl-obs" min="10" max="200" value="80" />
+              </label>
+              <label class="slider-row">
+                <span>Withheld records: <strong id="lbl-with">15</strong></span>
+                <input type="range" id="sl-with" min="0" max="80" value="15" />
+              </label>
+              <label class="slider-row">
+                <span>Withheld lower bound: <strong id="lbl-lo">65</strong></span>
+                <input type="range" id="sl-lo" min="0" max="90" value="65" />
+              </label>
+              <label class="slider-row">
+                <span>Withheld upper bound: <strong id="lbl-hi">90</strong></span>
+                <input type="range" id="sl-hi" min="10" max="120" value="90" />
+              </label>
+              <label class="slider-row">
+                <span>Inapplicable (excluded from eligible N): <strong id="lbl-na">5</strong></span>
+                <input type="range" id="sl-na" min="0" max="50" value="5" />
+              </label>
+            </div>
+            <div class="wb-output">
+              <div class="compare-3">
+                <div class="metric-box">
+                  <span class="metric-lbl">SQL / Pandas AVG</span>
+                  <span class="metric-val" id="out-sql">41.20</span>
+                  <span class="metric-sub">Silently drops withheld rows</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-lbl">IEEE-754 Float</span>
+                  <span class="metric-val muted" id="out-ieee">NaN</span>
+                  <span class="metric-sub">Destroys observed signal</span>
+                </div>
+                <div class="metric-box accent-box">
+                  <span class="metric-lbl">NullTrace n_mean</span>
+                  <span class="metric-val" id="out-nt">[44.96, 48.91]</span>
+                  <span class="metric-sub" id="out-bias">bias_detected = True</span>
+                </div>
+              </div>
+              <div class="range-vis">
+                <div class="range-track">
+                  <div class="range-interval" id="vis-interval"></div>
+                  <div class="range-marker" id="vis-sql" title="Naive SQL AVG"></div>
+                </div>
+                <div class="range-axis"><span>0</span><span>30</span><span>60</span><span>90</span><span>120</span></div>
+              </div>
+              <pre class="console" id="mnar-console"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-algebra" role="tabpanel">
+          <div class="wb-grid">
+            <div class="wb-controls">
+              <h3>Select an Epistemic Expression</h3>
+              <div class="preset-list" id="algebra-presets"></div>
+            </div>
+            <div class="wb-output">
+              <div class="algebra-stage">
+                <div class="stage-row"><span class="stage-lbl">Expression</span><code id="alg-expr"></code></div>
+                <div class="stage-row"><span class="stage-lbl">SQL / IEEE-754</span><code id="alg-naive"></code></div>
+                <div class="stage-row"><span class="stage-lbl">NullTrace Result</span><code id="alg-result"></code></div>
+                <div class="stage-row"><span class="stage-lbl">Causal Trace</span><code id="alg-trace"></code></div>
+                <p class="stage-why" id="alg-why"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-heartbeat" role="tabpanel">
+          <div class="wb-controls-inline">
+            <p class="muted">Click any tick (`0..15`) to cycle state: <strong>Observed</strong> → <strong>Missed</strong> → <strong>Collector Blind Spot</strong> → <strong>Beyond Horizon</strong>.</p>
+            <div class="hb-legend">
+              <span class="pill p-ok">Observed</span>
+              <span class="pill p-abs">CONFIRMED_ABSENT (Real Outage)</span>
+              <span class="pill p-unobs">UNOBSERVED (Blind Spot / Horizon)</span>
+            </div>
+          </div>
+          <div class="hb-grid" id="hb-grid"></div>
+          <div class="compare-3 hb-metrics">
+            <div class="metric-box"><span class="metric-lbl">Naive Watchdog Alerts</span><span class="metric-val" id="hb-naive">0</span><span class="metric-sub" id="hb-naive-fp"></span></div>
+            <div class="metric-box accent-box"><span class="metric-lbl">NullTrace Confirmed Outages</span><span class="metric-val" id="hb-nt">0</span><span class="metric-sub">0 false alerts in blind spots</span></div>
+            <div class="metric-box"><span class="metric-lbl">Unobserved Ticks</span><span class="metric-val" id="hb-unobs">0</span><span class="metric-sub">Collector blind spot / horizon</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-nan64" role="tabpanel">
+          <div class="wb-grid">
+            <div class="wb-controls">
+              <h3>Encode 6-Bit Modality + 37-Bit Tag</h3>
+              <div class="mod-checks" id="nan-mods"></div>
+              <label class="slider-row">
+                <span>37-bit Payload Tag (0 .. 137,438,953,471)</span>
+                <input type="number" id="nan-tag" min="0" max="137438953471" value="1954" class="num-input" />
+              </label>
+            </div>
+            <div class="wb-output">
+              <div class="bitfield" id="nan-bitfield"></div>
+              <pre class="console" id="nan-console"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculus" class="wrap section">
+      <div class="eyebrow">FIRST-PRINCIPLES TAXONOMY</div>
+      <h2>Six orthogonal modalities, partitioned by existence</h2>
+      <div class="mod-cards">
+        <article class="mod-card">
+          <span class="mod-bit">0x01 · NON-EXISTENT</span>
+          <h3>INAPPLICABLE</h3>
+          <p>Structurally undefined in context (e.g. <code>pregnancy_weeks</code> for biological male). Excluded from eligible denominators; never coerced to <code>0</code> by multiplication.</p>
+        </article>
+        <article class="mod-card">
+          <span class="mod-bit">0x02 · NON-EXISTENT</span>
+          <h3>CONFIRMED_ABSENT</h3>
+          <p>Actively checked inside a healthy observation window and verified non-existent. High-certainty negative evidence, distinct from ignorance.</p>
+        </article>
+        <article class="mod-card">
+          <span class="mod-bit">0x04 · EXISTENT-OPAQUE</span>
+          <h3>UNOBSERVED</h3>
+          <p>Never measured, outside observation horizon, or inside a collector blind spot. Yields to stronger observations during <code>reconcile()</code>.</p>
+        </article>
+        <article class="mod-card">
+          <span class="mod-bit">0x08 · EXISTENT-OPAQUE</span>
+          <h3>WITHHELD</h3>
+          <p>Exists upstream but suppressed by policy, consent, or privacy redaction (e.g. HIPAA). Supervaluation propagates surviving bounds.</p>
+        </article>
+        <article class="mod-card">
+          <span class="mod-bit">0x10 · EXISTENT-OPAQUE</span>
+          <h3>LOST</h3>
+          <p>Emitted or expected from an active source, then dropped, timed out, or corrupted (e.g. interior sequence gaps or expired causal follow-ups).</p>
+        </article>
+        <article class="mod-card">
+          <span class="mod-bit">0x20 · EXISTENT-OPAQUE</span>
+          <h3>CONFLICTED</h3>
+          <p>Contradictory values or disjoint constraints collided without resolution—generalizing Belnap 4-valued <em>Both</em> with convex-hull bounds.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="wrap section">
+      <div class="eyebrow">EMPIRICAL VERIFICATION · PYTHON 3.14 · 28/28 TESTS PASSING</div>
+      <h2>Measured superiority over null-dropping &amp; NaN</h2>
+      <div class="bench-grid">
+        <div class="bench-card">
+          <div class="bench-num">100%</div>
+          <div class="bench-title">MNAR Containment &amp; Bias Detection</div>
+          <p>Across 100 right-censored trials (N=500), naive SQL <code>AVG</code> suffered <strong>12.51 MAE</strong> while IEEE-754 returned <code>NaN</code> on 100% of runs. NullTrace bounded the true mean 100% of the time and flagged bias on 100% of trials.</p>
+        </div>
+        <div class="bench-card">
+          <div class="bench-num">0 vs 53</div>
+          <div class="bench-title">False Alerts Eliminated</div>
+          <p>Over a 200-tick heartbeat stream with collector blind spots and horizon cutoffs, a naive missing-tick watchdog hit <strong>32.1% precision</strong> (53 false alerts). NullTrace hit <strong>100% precision &amp; recall</strong>.</p>
+        </div>
+        <div class="bench-card">
+          <div class="bench-num">23.8×</div>
+          <div class="bench-title">Compact 8-Byte Storage Codec</div>
+          <p><code>pack_nan()</code> packs the 6-bit modality mask + 37-bit tag into an 8.08 B IEEE-754 quiet NaN inside <code>array('d')</code> (562k packs/s), vs 192.51 B for a full Python <code>Neg(Interval)</code> object.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="wrap section">
+      <div class="eyebrow">ZERO-DEPENDENCY PYTHON &amp; CLI</div>
+      <h2>Minimal API, immediate rigor</h2>
+      <div class="code-split">
+        <pre class="code-block"><code><span class="c-kw">from</span> nulltrace <span class="c-kw">import</span> Interval, known, withheld, inapplicable, n_mean, reconcile
+
+<span class="c-cm"># 1. HIPAA Safe Harbor bounds survive redaction</span>
+age = withheld(source=<span class="c-str">"ehr"</span>, field=<span class="c-str">"age"</span>, reason_code=<span class="c-str">"hipaa"</span>, domain=Interval(65, 90))
+<span class="c-kw">assert</span> (age &gt;= 18) == known(<span class="c-kw">True</span>)
+<span class="c-kw">assert</span> (0 * age) == known(0)
+
+<span class="c-cm"># 2. Detect MNAR bias in aggregations</span>
+cohort = [known(41.2)] * 80 + [age] * 15 + [inapplicable(source=<span class="c-str">"ehr"</span>)] * 5
+rep = n_mean(cohort)
+<span class="c-kw">assert</span> rep.bias_detected <span class="c-kw">is True</span>   <span class="c-cm"># 41.2 lies outside [44.96, 48.91]</span>
+
+<span class="c-cm"># 3. Reconcile partial observations</span>
+<span class="c-kw">assert</span> reconcile([withheld(domain=Interval(10, 25)), withheld(domain=Interval(25, 40))]) == known(25.0)</code></pre>
+        <div class="cli-box">
+          <h3>CLI Streaming Tools</h3>
+          <pre class="code-block"><code><span class="c-cm"># Aggregate JSONL with MNAR bias detection</span>
+nulltrace summarize data.jsonl --field age --op mean
+
+<span class="c-cm"># Materialize sequence gaps (LOST vs UNOBSERVED)</span>
+nulltrace diff-seq events.jsonl --start 1 --end 100 --horizon 95 --field id
+
+<span class="c-cm"># Reconcile multi-source JSON observations</span>
+nulltrace reconcile observations.json</code></pre>
+          <p class="muted">Full formal specification, known limitations (interval wrapping, unbounded missingness, NaN storage scope), and benchmarks live in <a href="https://github.com/WillcolsonRx/nulltrace/blob/main/docs/SPECIFICATION.md" target="_blank" rel="noopener">docs/SPECIFICATION.md</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><strong>NullTrace v0.1.0</strong> · MIT License · Negative Information Engineering</span>
+      <span>
+        <a href="https://github.com/WillcolsonRx/nulltrace" target="_blank" rel="noopener">Repository</a> ·
+        <a href="https://github.com/WillcolsonRx/nulltrace/releases" target="_blank" rel="noopener">Releases</a> ·
+        <a href="https://github.com/WillcolsonRx/nulltrace/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">Benchmarks</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

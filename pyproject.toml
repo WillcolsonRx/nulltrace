@@ -12,8 +12,37 @@ requires-python = ">=3.11"
 authors = [
   { name = "NullTrace Contributors" }
 ]
-keywords = ["negative-information", "missing-data", "provenance", "typed-null", "interval-arithmetic", "observability", "epistemic-logic"]
+keywords = [
+  "negative-information",
+  "missing-data",
+  "provenance",
+  "typed-null",
+  "interval-arithmetic",
+  "observability",
+  "epistemic-logic"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed"
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://willcolsonrx.github.io/nulltrace/"
+Repository = "https://github.com/WillcolsonRx/nulltrace"
+Documentation = "https://github.com/WillcolsonRx/nulltrace/blob/main/docs/SPECIFICATION.md"
+Issues = "https://github.com/WillcolsonRx/nulltrace/issues"
+Changelog = "https://github.com/WillcolsonRx/nulltrace/blob/main/CHANGELOG.md"
 
 [project.scripts]
 nulltrace = "nulltrace.cli:main"
